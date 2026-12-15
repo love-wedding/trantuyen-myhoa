@@ -1968,6 +1968,7 @@
             #BOX10,
             #GROUP30,
             #HEADLINE39,
+            #CAL_POLAROID,
             #IMAGE34,
             #HEADLINE78,
             #GROUP32,
@@ -3057,9 +3058,102 @@
             text-align: center;
         }
 
-        #SECTION5,
-        #SECTION10 {
+        #SECTION5 {
             height: 637.7px;
+        }
+
+        #SECTION10 {
+            height: auto !important;
+            padding: 8px 0 14px;
+            background: #ffffff;
+        }
+
+        #SECTION10>.ladi-container {
+            height: auto !important;
+        }
+
+        #ALBUM_COLLAGE {
+            position: relative;
+            width: 404px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .album-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .album-row-2 .album-item {
+            height: 258px;
+        }
+
+        .album-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .album-row-3 .album-item {
+            height: 175px;
+        }
+
+        .album-row-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .album-row-split .album-item-tall {
+            height: 256px;
+        }
+
+        .album-row-split-right {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .album-row-split-right .album-item {
+            height: 125px;
+        }
+
+        .album-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            opacity: 0;
+            transform: translateY(28px) scale(0.96);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .album-item.from-left {
+            transform: translateX(-28px) scale(0.97);
+        }
+
+        .album-item.from-right {
+            transform: translateX(28px) scale(0.97);
+        }
+
+        .album-item.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        .album-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .album-item:hover img {
+            transform: scale(1.04);
         }
 
         #BOX5,
@@ -3364,12 +3458,12 @@
         }
 
         #SECTION7 {
-            height: 370.7px;
+            height: 300px;
         }
 
         #BOX11 {
             width: 420px;
-            height: 367px;
+            height: 297px;
             top: 3.1px;
             left: 0px;
         }
@@ -3383,11 +3477,56 @@
             background-attachment: scroll;
         }
 
+        #CAL_POLAROID {
+            width: 170px;
+            height: auto;
+            top: 66px;
+            left: 10px;
+        }
+
+        #CAL_POLAROID.ladi-animation>.cal-polaroid-card {
+            animation-name: fadeInLeft;
+            animation-delay: 0s;
+            animation-duration: 1s;
+            animation-iteration-count: 1;
+        }
+
+        .cal-polaroid-card {
+            width: 100%;
+            height: auto;
+            background: #ffffff;
+            padding: 7px 7px 10px 7px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+            border-radius: 2px;
+        }
+
+        .cal-polaroid-img {
+            width: 100%;
+            height: 118px;
+            object-fit: cover;
+            object-position: 52% 15%;
+            display: block;
+        }
+
+        .cal-polaroid-caption {
+            font-family: QkVZTEUEVSRkVDVElPTiSRUdVTEFSLlRURg, cursive;
+            font-size: 20px;
+            line-height: 24px;
+            color: rgb(82, 97, 62);
+            text-align: center;
+            margin-top: 8px;
+        }
+
         #GROUP49 {
             width: 369px;
             height: 293.505px;
-            top: 36.1249px;
-            left: 25.5005px;
+            top: 52px;
+            left: 182px;
+            transform: scale(0.62);
+            -webkit-transform: scale(0.62);
+            transform-origin: top left;
+            -webkit-transform-origin: top left;
         }
 
         #HEADLINE40 {
@@ -5432,6 +5571,12 @@
                 <div id="BOX11" class='ladi-element'>
                     <div class='ladi-box ladi-transition'></div>
                 </div>
+                <div id="CAL_POLAROID" class='ladi-element'>
+                    <div class="cal-polaroid-card ladi-transition">
+                        <img class="cal-polaroid-img" src="../images/cd_cr.jpg" alt="My Love" />
+                        <p class="cal-polaroid-caption">My Love</p>
+                    </div>
+                </div>
                 <div id="GROUP49" class='ladi-element'>
                     <div class='ladi-group'>
                         <div id="HEADLINE40" class='ladi-element'>
@@ -5589,14 +5734,16 @@
                 const groupRect = group.getBoundingClientRect();
                 const dayRect = day1.getBoundingClientRect();
                 const heartRect = heart.getBoundingClientRect();
+                const scaleX = groupRect.width / (group.offsetWidth || 369) || 1;
+                const scaleY = groupRect.height / (group.offsetHeight || 293.505) || 1;
 
                 heart.style.left =
-                    (dayRect.left + dayRect.width / 2 -
-                        groupRect.left - heartRect.width / 2) + 'px';
+                    ((dayRect.left + dayRect.width / 2 -
+                        groupRect.left - heartRect.width / 2) / scaleX) + 'px';
 
                 heart.style.top =
-                    (dayRect.top + dayRect.height / 2 -
-                        groupRect.top - heartRect.height / 2) + 'px';
+                    ((dayRect.top + dayRect.height / 2 -
+                        groupRect.top - heartRect.height / 2) / scaleY) + 'px';
             }
 
             window.addEventListener('load', function () {
@@ -5677,10 +5824,10 @@
                     <p class='ladi-headline ladi-transition'>Every moment with you
                         feels painted in gentle light.</p>
                 </div>
-                <div id="HEADLINE85" class='ladi-element'>
+                <!-- <div id="HEADLINE85" class='ladi-element'>
                     <h3 class='ladi-headline ladi-transition'>Countdown<br></h3>
-                </div>
-                <div id="GROUP35" class='ladi-element'>
+                </div> -->
+                <!-- <div id="GROUP35" class='ladi-element'>
                     <div class='ladi-group'>
                         <div id="COUNTDOWN1" class='ladi-element'>
                             <div class='ladi-countdown'>
@@ -5712,54 +5859,69 @@
                             <h3 class='ladi-headline ladi-transition'>:<br></h3>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
         <div id="SECTION10" class='ladi-section'>
             <div class='ladi-section-background'></div>
             <div class="ladi-container">
-                <div id="GALLERY1" class='ladi-element'>
-                    <div class='ladi-gallery ladi-gallery-bottom'>
-                        <div class="ladi-gallery-view">
-                            <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-left opacity-0"></div>
-                            <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-right opacity-0"></div>
-                            <div class="ladi-gallery-view-item selected" data-index="0"></div>
-                            <div class="ladi-gallery-view-item" data-index="1"></div>
-                            <div class="ladi-gallery-view-item" data-index="2"></div>
-                            <div class="ladi-gallery-view-item" data-index="3"></div>
-                            <div class="ladi-gallery-view-item" data-index="4"></div>
-                            <div class="ladi-gallery-view-item" data-index="5"></div>
-                            <div class="ladi-gallery-view-item" data-index="6"></div>
-                            <div class="ladi-gallery-view-item" data-index="7"></div>
-                            <div class="ladi-gallery-view-item" data-index="8"></div>
-                            <div class="ladi-gallery-view-item" data-index="9"></div>
-                            <div class="ladi-gallery-view-item" data-index="10"></div>
-                            <div class="ladi-gallery-view-item" data-index="11"></div>
-                            <div class="ladi-gallery-view-item" data-index="12"></div>
-                            <div class="ladi-gallery-view-item" data-index="13"></div>
-                            <div class="ladi-gallery-view-item" data-index="14"></div>
-                        </div>
-                        <div class="ladi-gallery-control">
-                            <div class="ladi-gallery-control-box">
-                                <div class="ladi-gallery-control-item selected" data-index="0"></div>
-                                <div class="ladi-gallery-control-item" data-index="1"></div>
-                                <div class="ladi-gallery-control-item" data-index="2"></div>
-                                <div class="ladi-gallery-control-item" data-index="3"></div>
-                                <div class="ladi-gallery-control-item" data-index="4"></div>
-                                <div class="ladi-gallery-control-item" data-index="5"></div>
-                                <div class="ladi-gallery-control-item" data-index="6"></div>
-                                <div class="ladi-gallery-control-item" data-index="7"></div>
-                                <div class="ladi-gallery-control-item" data-index="8"></div>
-                                <div class="ladi-gallery-control-item" data-index="9"></div>
-                                <div class="ladi-gallery-control-item" data-index="10"></div>
-                                <div class="ladi-gallery-control-item" data-index="11"></div>
-                                <div class="ladi-gallery-control-item" data-index="12"></div>
-                                <div class="ladi-gallery-control-item" data-index="13"></div>
-                                <div class="ladi-gallery-control-item" data-index="14"></div>
-                            </div>
-                            <div class="ladi-gallery-control-arrow ladi-gallery-control-arrow-left opacity-0"></div>
-                            <div class="ladi-gallery-control-arrow ladi-gallery-control-arrow-right opacity-0"></div>
-                        </div>
+                <div id="ALBUM_COLLAGE">
+                    <div class="album-row-2">
+                        <div class="album-item from-left"><img
+                                src="../images/1797298085817_3760432248311991496_3760432248311991496_a858004dc3b9a93ec05c67baaea89367.jpg"
+                                alt="Album 1" loading="lazy"></div>
+                        <div class="album-item from-right"><img
+                                src="../images/1797298085851_3760432248311991496_3760432248311991496_6709434128d029eeb48a440314cc5d8e.jpg"
+                                alt="Album 2" loading="lazy"></div>
+                    </div>
+                    <div class="album-row-3">
+                        <div class="album-item" style="transition-delay:0s"><img
+                                src="../images/1797298085870_3760432248311991496_3760432248311991496_bd55682a33ec643fd74bed7b81b3d77f.jpg"
+                                alt="Album 3" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.1s"><img
+                                src="../images/1797298085887_3760432248311991496_3760432248311991496_b93f9bf8929849b9e943d6eac570f8b9.jpg"
+                                alt="Album 4" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.2s"><img
+                                src="../images/1797298085900_3760432248311991496_3760432248311991496_b8427a5ec871c268d939090d60b689cf.jpg"
+                                alt="Album 5" loading="lazy"></div>
+                    </div>
+                    <div class="album-row-2">
+                        <div class="album-item from-left"><img
+                                src="../images/1797298085912_3760432248311991496_3760432248311991496_c18129852420fcc1bf01b58e3b368c31.jpg"
+                                alt="Album 6" loading="lazy"></div>
+                        <div class="album-item from-right"><img
+                                src="../images/1797298085924_3760432248311991496_3760432248311991496_f58192ccf75110cd83ebe3a0f316373d.jpg"
+                                alt="Album 7" loading="lazy"></div>
+                    </div>
+                    <div class="album-row-2">
+                        <div class="album-item from-left"><img
+                                src="../images/1797298085937_3760432248311991496_3760432248311991496_b345e3a7efef476273fecc539bf103a2.jpg"
+                                alt="Album 8" loading="lazy"></div>
+                        <div class="album-item from-right"><img
+                                src="../images/1797298085948_3760432248311991496_3760432248311991496_6fa9428115d78d101eced4844bd7aa9b.jpg"
+                                alt="Album 9" loading="lazy"></div>
+                    </div>
+                    <div class="album-row-3">
+                        <div class="album-item" style="transition-delay:0s"><img
+                                src="../images/1797298085961_3760432248311991496_3760432248311991496_5df6136422d87e4849bd4f3768f3f66c.jpg"
+                                alt="Album 10" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.1s"><img
+                                src="../images/1797298085972_3760432248311991496_3760432248311991496_322e00f9e06fbdb8a359f9082a94f21c.jpg"
+                                alt="Album 11" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.2s"><img
+                                src="../images/1797298085984_3760432248311991496_3760432248311991496_2b4c6309e392af3babc218607a229853.jpg"
+                                alt="Album 12" loading="lazy"></div>
+                    </div>
+                    <div class="album-row-3">
+                        <div class="album-item" style="transition-delay:0s"><img
+                                src="../images/1797298085996_3760432248311991496_3760432248311991496_aba77e3a9f25125aa44ffe3f21d3fb1b.jpg"
+                                alt="Album 13" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.1s"><img
+                                src="../images/1797298086008_3760432248311991496_3760432248311991496_a9339f310f6b9427f31fd374050d58d2.jpg"
+                                alt="Album 14" loading="lazy"></div>
+                        <div class="album-item" style="transition-delay:0.2s"><img
+                                src="../images/1797298086021_3760432248311991496_3760432248311991496_7c6cb23101ab33f977a710b68248721b.jpg"
+                                alt="Album 15" loading="lazy"></div>
                     </div>
                 </div>
             </div>
@@ -6360,7 +6522,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <script src="./ladipagev3.min.js" type="text/javascript"></script>
     <script id="script_event_data"
-        type="application/json">{"GROUP3":{"a":"group","D":"fadeInUp","A":"0.5s"},"IMAGE8":{"a":"image","D":"fadeInUp","A":"0.5s"},"IMAGE10":{"a":"image","D":"fadeInUp","A":"1.5s"},"IMAGE11":{"a":"image","D":"fadeInUp","A":"1.5s"},"IMAGE12":{"a":"image","D":"fadeInUp","A":"0.5s"},"IMAGE13":{"a":"image","D":"fadeInUp","A":"0.5s"},"HEADLINE4":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP5":{"a":"group","D":"fadeInUp","A":"0s"},"GROUP7":{"a":"group","D":"fadeInUp","A":"1s"},"HEADLINE5":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE6":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE7":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP11":{"a":"group","D":"fadeInLeft","A":"0s"},"HEADLINE8":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE9":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP12":{"a":"group","D":"fadeInRight","A":"0s"},"HEADLINE10":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE11":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE13":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE14":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE15":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"HEADLINE16":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInRight","A":"1s"},"GROUP14":{"a":"group","D":"fadeInRight","A":"1s"},"HEADLINE17":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInRight","A":"1s"},"GROUP15":{"a":"group","D":"fadeInLeft","A":"1s"},"HEADLINE30":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE31":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE32":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP21":{"a":"group","cs":[{"dr":"action","dv":"_blank","dw":"https://maps.app.goo.gl/8Vwidk9Ndopeso5g6","a":"link"}],"D":"pulse","A":"0s"},"HEADLINE33":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE34":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"GROUP25":{"a":"group","D":"rotateInDownLeft","A":"1s"},"GROUP26":{"a":"group","D":"rotateInDownRight","A":"1s"},"HEADLINE35":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE36":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP28":{"a":"group","D":"fadeInUp","A":"1s"},"BOX10":{"a":"box","D":"fadeInUp","A":"1s"},"GROUP30":{"a":"group","D":"fadeInDown","A":"0s"},"HEADLINE39":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE40":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE41":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE42":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE43":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE44":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE45":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE46":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE47":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE48":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE49":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE50":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE51":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE52":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE53":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE54":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE55":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE56":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE57":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE58":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE59":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE60":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE61":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE62":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE63":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE64":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE65":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE66":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE67":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE68":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE69":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE70":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE71":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE72":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE73":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE74":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE75":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE76":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE77":{"option.is_product_mapping_name_custom":true,"a":"headline"},"IMAGE34":{"a":"image","D":"pulse","A":"1s"},"HEADLINE78":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE79":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE80":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP32":{"a":"group","D":"fadeInUp","A":"1s"},"HEADLINE81":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE82":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE83":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"BOX12":{"a":"box","D":"fadeInLeft","A":"0.5s"},"BOX13":{"a":"box","D":"fadeInLeft","A":"0.7s"},"HEADLINE84":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE85":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"COUNTDOWN_ITEM1":{"a":"countdown_item","bY":"day"},"COUNTDOWN_ITEM2":{"a":"countdown_item","bY":"hour"},"COUNTDOWN_ITEM3":{"a":"countdown_item","bY":"minute"},"COUNTDOWN_ITEM4":{"a":"countdown_item","bY":"seconds"},"COUNTDOWN1":{"a":"countdown","bX":"endtime","bT":1798765200000},"HEADLINE86":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE87":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE88":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GALLERY1":{"a":"gallery","ah":true,"ae":2},"HEADLINE89":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"BUTTON_TEXT2":{"option.is_product_mapping_name_custom":true,"a":"headline"},"BUTTON2":{"a":"button","F":"fadeInUp","C":"0s"},"BUTTON_TEXT_GIFT":{"option.is_product_mapping_name_custom":true,"a":"headline"},"BUTTON_GIFT":{"a":"button","F":"fadeInUp","C":"0s"},"FORM_ITEM2":{"a":"form_item","bS":"text","bQ":1},"FORM_ITEM3":{"a":"form_item","bS":"textarea","bQ":4},"FORM_ITEM4":{"a":"form_item","bS":"select","bQ":3},"FORM_ITEM5":{"a":"form_item","bS":"select","bQ":5},"FORM_ITEM6":{"a":"form_item","bS":"text","bQ":6},"FORM2":{"option.dynamic_form_config":"&#123;&#34;configs&#34;:[],&#34;default_actions&#34;:[&#123;&#34;text_thankyou_value&#34;:&#34;Cảm ơn bạn đã quan tâm!&#34;,&#34;type&#34;:&#34;form_open_popup&#34;,&#34;no_delete&#34;:true,&#34;id_open_popup&#34;:&#34;POPUP1&#34;&#125;]&#125;","a":"form","bP":"688c8e234ec38c0012915b8d","bM":true,"by":true,"bx":true},"HEADLINE95":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"HEADLINE96":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"GROUP38":{"a":"group","D":"fadeInLeft","A":"0s"},"GROUP39":{"a":"group","D":"fadeInRight","A":"0s"},"POPUP1":{"a":"popup","X":"default","U":"background-color: rgba(0, 0, 0, 0.5);"},"GROUP40":{"a":"group","F":"rotateInDownLeft","C":"0s"},"PARAGRAPH1":{"option.is_product_mapping_name_custom":true,"a":"paragraph"},"HEADLINE97":{"option.is_product_mapping_name_custom":true,"a":"headline"},"PARAGRAPH2":{"option.is_product_mapping_name_custom":true,"a":"paragraph"},"POPUP2":{"a":"popup","X":"default","U":"background-color: rgba(0, 0, 0, 0.5);"},"HEADLINE99":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE100":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE101":{"option.is_product_mapping_name_custom":true,"a":"headline"}}</script>
+        type="application/json">{"GROUP3":{"a":"group","D":"fadeInUp","A":"0.5s"},"IMAGE8":{"a":"image","D":"fadeInUp","A":"0.5s"},"IMAGE10":{"a":"image","D":"fadeInUp","A":"1.5s"},"IMAGE11":{"a":"image","D":"fadeInUp","A":"1.5s"},"IMAGE12":{"a":"image","D":"fadeInUp","A":"0.5s"},"IMAGE13":{"a":"image","D":"fadeInUp","A":"0.5s"},"HEADLINE4":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP5":{"a":"group","D":"fadeInUp","A":"0s"},"GROUP7":{"a":"group","D":"fadeInUp","A":"1s"},"HEADLINE5":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE6":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE7":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP11":{"a":"group","D":"fadeInLeft","A":"0s"},"HEADLINE8":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE9":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP12":{"a":"group","D":"fadeInRight","A":"0s"},"HEADLINE10":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE11":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE13":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE14":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE15":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"HEADLINE16":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInRight","A":"1s"},"GROUP14":{"a":"group","D":"fadeInRight","A":"1s"},"HEADLINE17":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInRight","A":"1s"},"GROUP15":{"a":"group","D":"fadeInLeft","A":"1s"},"HEADLINE30":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE31":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE32":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP21":{"a":"group","cs":[{"dr":"action","dv":"_blank","dw":"https://maps.app.goo.gl/8Vwidk9Ndopeso5g6","a":"link"}],"D":"pulse","A":"0s"},"HEADLINE33":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE34":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"GROUP25":{"a":"group","D":"rotateInDownLeft","A":"1s"},"GROUP26":{"a":"group","D":"rotateInDownRight","A":"1s"},"HEADLINE35":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE36":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP28":{"a":"group","D":"fadeInUp","A":"1s"},"BOX10":{"a":"box","D":"fadeInUp","A":"1s"},"GROUP30":{"a":"group","D":"fadeInDown","A":"0s"},"HEADLINE39":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"CAL_POLAROID":{"a":"box","D":"fadeInLeft","A":"0s"},"HEADLINE40":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE41":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE42":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE43":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE44":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE45":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE46":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE47":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE48":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE49":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE50":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE51":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE52":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE53":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE54":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE55":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE56":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE57":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE58":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE59":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE60":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE61":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE62":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE63":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE64":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE65":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE66":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE67":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE68":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE69":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE70":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE71":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE72":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE73":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE74":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE75":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE76":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE77":{"option.is_product_mapping_name_custom":true,"a":"headline"},"IMAGE34":{"a":"image","D":"pulse","A":"1s"},"HEADLINE78":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE79":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE80":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GROUP32":{"a":"group","D":"fadeInUp","A":"1s"},"HEADLINE81":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE82":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE83":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"BOX12":{"a":"box","D":"fadeInLeft","A":"0.5s"},"BOX13":{"a":"box","D":"fadeInLeft","A":"0.7s"},"HEADLINE84":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"HEADLINE85":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"COUNTDOWN_ITEM1":{"a":"countdown_item","bY":"day"},"COUNTDOWN_ITEM2":{"a":"countdown_item","bY":"hour"},"COUNTDOWN_ITEM3":{"a":"countdown_item","bY":"minute"},"COUNTDOWN_ITEM4":{"a":"countdown_item","bY":"seconds"},"COUNTDOWN1":{"a":"countdown","bX":"endtime","bT":1798765200000},"HEADLINE86":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE87":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE88":{"option.is_product_mapping_name_custom":true,"a":"headline"},"GALLERY1":{"a":"gallery","ah":true,"ae":2},"HEADLINE89":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"0s"},"BUTTON_TEXT2":{"option.is_product_mapping_name_custom":true,"a":"headline"},"BUTTON2":{"a":"button","F":"fadeInUp","C":"0s"},"BUTTON_TEXT_GIFT":{"option.is_product_mapping_name_custom":true,"a":"headline"},"BUTTON_GIFT":{"a":"button","F":"fadeInUp","C":"0s"},"FORM_ITEM2":{"a":"form_item","bS":"text","bQ":1},"FORM_ITEM3":{"a":"form_item","bS":"textarea","bQ":4},"FORM_ITEM4":{"a":"form_item","bS":"select","bQ":3},"FORM_ITEM5":{"a":"form_item","bS":"select","bQ":5},"FORM_ITEM6":{"a":"form_item","bS":"text","bQ":6},"FORM2":{"option.dynamic_form_config":"&#123;&#34;configs&#34;:[],&#34;default_actions&#34;:[&#123;&#34;text_thankyou_value&#34;:&#34;Cảm ơn bạn đã quan tâm!&#34;,&#34;type&#34;:&#34;form_open_popup&#34;,&#34;no_delete&#34;:true,&#34;id_open_popup&#34;:&#34;POPUP1&#34;&#125;]&#125;","a":"form","bP":"688c8e234ec38c0012915b8d","bM":true,"by":true,"bx":true},"HEADLINE95":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"HEADLINE96":{"option.is_product_mapping_name_custom":true,"a":"headline","D":"fadeInUp","A":"1s"},"GROUP38":{"a":"group","D":"fadeInLeft","A":"0s"},"GROUP39":{"a":"group","D":"fadeInRight","A":"0s"},"POPUP1":{"a":"popup","X":"default","U":"background-color: rgba(0, 0, 0, 0.5);"},"GROUP40":{"a":"group","F":"rotateInDownLeft","C":"0s"},"PARAGRAPH1":{"option.is_product_mapping_name_custom":true,"a":"paragraph"},"HEADLINE97":{"option.is_product_mapping_name_custom":true,"a":"headline"},"PARAGRAPH2":{"option.is_product_mapping_name_custom":true,"a":"paragraph"},"POPUP2":{"a":"popup","X":"default","U":"background-color: rgba(0, 0, 0, 0.5);"},"HEADLINE99":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE100":{"option.is_product_mapping_name_custom":true,"a":"headline"},"HEADLINE101":{"option.is_product_mapping_name_custom":true,"a":"headline"}}</script>
     <div id="gift-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
         <div id="gift-modal-box">
             <button id="gift-modal-close" type="button" aria-label="Đóng">&times;</button>
@@ -6381,6 +6543,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const giftBtn = document.getElementById("BUTTON_GIFT");
             const giftModal = document.getElementById("gift-modal-overlay");
             const giftClose = document.getElementById("gift-modal-close");
+
+            const albumItems = document.querySelectorAll("#ALBUM_COLLAGE .album-item");
+            if (albumItems.length && "IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                albumItems.forEach((item) => observer.observe(item));
+            } else {
+                albumItems.forEach((item) => item.classList.add("is-visible"));
+            }
 
             if (giftBtn && giftModal) {
                 giftBtn.addEventListener("click", function () {

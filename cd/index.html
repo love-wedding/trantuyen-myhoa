@@ -961,18 +961,18 @@
     </script>
 
     <script>
-        (function () {
-            const applyGuestName = () => {
-                const params = new URLSearchParams(window.location.search);
-                const guestName = params.get('guest') || params.get('name') || params.get('khach') || params.get('to');
-                const guestEl = document.getElementById('guest-name-text');
-                if (guestName && guestEl && guestName.trim()) {
-                    guestEl.textContent = guestName.trim();
-                }
-            };
-            applyGuestName();
-            document.addEventListener('DOMContentLoaded', applyGuestName);
-        })();
+            (function () {
+                const applyGuestName = () => {
+                    const params = new URLSearchParams(window.location.search);
+                    const guestName = params.get('guest') || params.get('name') || params.get('khach') || params.get('to');
+                    const guestEl = document.getElementById('guest-name-text');
+                    if (guestName && guestEl && guestName.trim()) {
+                        guestEl.textContent = guestName.trim();
+                    }
+                };
+                applyGuestName();
+                document.addEventListener('DOMContentLoaded', applyGuestName);
+            })();
     </script>
 
     <script>
@@ -1159,7 +1159,7 @@
     </script>
 
     <!-- Love Wedding Card Customization Bridge -->
-    <script src="../card-bridge.js"></script>
+    <!-- <script src="../card-bridge.js"></script> -->
 </body>
 
 </html>

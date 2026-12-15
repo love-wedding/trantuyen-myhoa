@@ -2387,7 +2387,7 @@ a {
     left: 0px;
     position: relative;
     width: 420px;
-    height: 476px;
+    height: 526px;
 }
 
 #w-u2qdu5go .section-wrapper {
@@ -2427,8 +2427,32 @@ a {
     --type: 0;
 }
 
+#w-guestname {
+    top: 52px;
+    left: 40px;
+    width: 340px;
+    height: 44px;
+}
+
+#w-guestname .text-block {
+    background: ;
+}
+
+#w-guestname .text-block-css {
+    border-color: rgba(0, 0, 0, 0.8);
+    border-style: dotted;
+    border-width: 0px 0px 2px 0px;
+    color: rgba(125, 31, 42, 1);
+    font-family: 'Ephesis-Regular.ttf', sans-serif;
+    font-size: 34px;
+    line-height: 1.25;
+    padding-bottom: 4px;
+    text-align: center;
+    --type: 0;
+}
+
 #w-trta43bz {
-    top: 410.27442932128906px;
+    top: 460.27442932128906px;
     left: -0.9812469482421875px;
     width: 422px;
     height: 21px;
@@ -2451,7 +2475,7 @@ a {
 }
 
 #w-pdl931a6 {
-    top: 440px;
+    top: 490px;
     left: -6.9812469482421875px;
     width: 434px;
     height: 25.5px;
@@ -2472,7 +2496,7 @@ a {
 }
 
 #w-k8kl83qy {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: -13.481216430664062px;
     width: 185px;
     height: 21px;
@@ -2493,7 +2517,7 @@ a {
 }
 
 #w-kbgnz2rp {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 248.51878356933594px;
     width: 185px;
     height: 21px;
@@ -2515,7 +2539,7 @@ a {
 }
 
 #w-s2av0vl0 {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 126.01878356933594px;
     perspective: 1000px;
     width: 34px;
@@ -2534,7 +2558,7 @@ a {
 }
 
 #w-bifzmam8 {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 260.01878356933594px;
     perspective: 1000px;
     width: 34px;
@@ -2553,7 +2577,7 @@ a {
 }
 
 #w-6amly90s {
-    top: 286.2744140625px;
+    top: 336.2744140625px;
     left: -4.4812164306640625px;
     width: 427px;
     height: 21px;
@@ -2574,7 +2598,7 @@ a {
 }
 
 #w-rvjhix10 {
-    top: 326.27442932128906px;
+    top: 376.27442932128906px;
     left: -1.9812164306640625px;
     width: 422px;
     height: 21px;
@@ -2595,7 +2619,7 @@ a {
 }
 
 #w-0m3cmvaa {
-    top: 347.27442932128906px;
+    top: 397.27442932128906px;
     left: 116.51878356933594px;
     width: 185px;
     height: 63px;
@@ -2617,7 +2641,7 @@ a {
 }
 
 #w-2z4vbngp {
-    top: 99.1666488647461px;
+    top: 149.1666488647461px;
     left: 24.5px;
     width: 116px;
     height: 165px;
@@ -2647,7 +2671,7 @@ a {
 }
 
 #w-xd4gq2s2 {
-    top: 67.1666488647461px;
+    top: 117.1666488647461px;
     left: 152px;
     width: 116px;
     height: 165px;
@@ -2677,7 +2701,7 @@ a {
 }
 
 #w-p4gatvnw {
-    top: 99.1666488647461px;
+    top: 149.1666488647461px;
     left: 279px;
     width: 116px;
     height: 165px;
@@ -4408,6 +4432,21 @@ a {
     -webkit-animation-iteration-count: 1;
     animation-duration: 3s;
     -webkit-animation-duration: 3s;
+}
+
+#w-guestname.animation {
+    transform: perspective(1000px);
+}
+
+#w-guestname.animation .text-block-css {
+    animation-name: fadeInUp;
+    -webkit-animation-name: fadeInUp;
+    animation-delay: 0s;
+    -webkit-animation-delay: 0s;
+    animation-iteration-count: 1;
+    -webkit-animation-iteration-count: 1;
+    animation-duration: 2s;
+    -webkit-animation-duration: 2s;
 }
 
 #w-trta43bz.animation {
@@ -6089,7 +6128,7 @@ a {
     left: 0px;
     position: relative;
     width: 420px;
-    height: 476px;
+    height: 526px;
 }
 
 #w-u2qdu5go .section-wrapper {
@@ -6129,8 +6168,32 @@ a {
     --type: 0;
 }
 
+#w-guestname {
+    top: 52px;
+    left: 40px;
+    width: 340px;
+    height: 44px;
+}
+
+#w-guestname .text-block {
+    background: ;
+}
+
+#w-guestname .text-block-css {
+    border-color: rgba(0, 0, 0, 0.8);
+    border-style: dotted;
+    border-width: 0px 0px 2px 0px;
+    color: rgba(125, 31, 42, 1);
+    font-family: 'Ephesis-Regular.ttf', sans-serif;
+    font-size: 34px;
+    line-height: 1.25;
+    padding-bottom: 4px;
+    text-align: center;
+    --type: 0;
+}
+
 #w-trta43bz {
-    top: 410.27442932128906px;
+    top: 460.27442932128906px;
     left: -0.9812469482421875px;
     width: 422px;
     height: 21px;
@@ -6153,7 +6216,7 @@ a {
 }
 
 #w-pdl931a6 {
-    top: 440px;
+    top: 490px;
     left: -6.9812469482421875px;
     width: 434px;
     height: 25.5px;
@@ -6174,7 +6237,7 @@ a {
 }
 
 #w-k8kl83qy {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: -13.481216430664062px;
     width: 185px;
     height: 21px;
@@ -6195,7 +6258,7 @@ a {
 }
 
 #w-kbgnz2rp {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 248.51878356933594px;
     width: 185px;
     height: 21px;
@@ -6217,7 +6280,7 @@ a {
 }
 
 #w-s2av0vl0 {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 126.01878356933594px;
     perspective: 1000px;
     width: 34px;
@@ -6236,7 +6299,7 @@ a {
 }
 
 #w-bifzmam8 {
-    top: 367.3198699951172px;
+    top: 417.3198699951172px;
     left: 260.01878356933594px;
     perspective: 1000px;
     width: 34px;
@@ -6255,7 +6318,7 @@ a {
 }
 
 #w-6amly90s {
-    top: 286.2744140625px;
+    top: 336.2744140625px;
     left: -4.4812164306640625px;
     width: 427px;
     height: 21px;
@@ -6276,7 +6339,7 @@ a {
 }
 
 #w-rvjhix10 {
-    top: 326.27442932128906px;
+    top: 376.27442932128906px;
     left: -1.9812164306640625px;
     width: 422px;
     height: 21px;
@@ -6297,7 +6360,7 @@ a {
 }
 
 #w-0m3cmvaa {
-    top: 347.27442932128906px;
+    top: 397.27442932128906px;
     left: 116.51878356933594px;
     width: 185px;
     height: 63px;
@@ -6319,7 +6382,7 @@ a {
 }
 
 #w-2z4vbngp {
-    top: 99.1666488647461px;
+    top: 149.1666488647461px;
     left: 24.5px;
     width: 116px;
     height: 165px;
@@ -6349,7 +6412,7 @@ a {
 }
 
 #w-xd4gq2s2 {
-    top: 67.1666488647461px;
+    top: 117.1666488647461px;
     left: 152px;
     width: 116px;
     height: 165px;
@@ -6379,7 +6442,7 @@ a {
 }
 
 #w-p4gatvnw {
-    top: 99.1666488647461px;
+    top: 149.1666488647461px;
     left: 279px;
     width: 116px;
     height: 165px;
@@ -8110,6 +8173,21 @@ a {
     -webkit-animation-iteration-count: 1;
     animation-duration: 3s;
     -webkit-animation-duration: 3s;
+}
+
+#w-guestname.animation {
+    transform: perspective(1000px);
+}
+
+#w-guestname.animation .text-block-css {
+    animation-name: fadeInUp;
+    -webkit-animation-name: fadeInUp;
+    animation-delay: 0s;
+    -webkit-animation-delay: 0s;
+    animation-iteration-count: 1;
+    -webkit-animation-iteration-count: 1;
+    animation-duration: 2s;
+    -webkit-animation-duration: 2s;
 }
 
 #w-trta43bz.animation {
